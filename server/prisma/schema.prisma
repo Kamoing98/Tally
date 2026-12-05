@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ActionCategory {
+  TRANSPORT
+  FOOD
+  ENERGY
+  WASTE
+  SHOPPING
+}
+
+enum ResourceCategory {
+  ARTICLES
+  VIDEOS
+  BOOKS
+  PODCASTS
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  /// bcrypt hash only. Never return this field from the API (use select/DTO).
+  password  String
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  actions   Action[]
+  bookmarks Bookmark[]
+}
+
+model Action {
+  id          String         @id @default(cuid())
+  title       String
+  category    ActionCategory
+  /// Estimated kg CO2e saved by this action
+  impactScore Float
+  /// When the action happened (user-chosen)
+  date        DateTime
+  /// When it was logged
+  createdAt   DateTime       @default(now())
+  userId      String
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+  @@index([category, date])
+}
+
+model Resource {
+  id          String           @id @default(cuid())
+  title       String
+  url         String           @unique
+  description String
+  category    ResourceCategory
+  createdAt   DateTime         @default(now())
+
+  bookmarks Bookmark[]
+
+  @@index([category])
+}
+
+/// Explicit many-to-many join: a user's reading list
+model Bookmark {
+  id         String   @id @default(cuid())
+  userId     String
+  resourceId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, resourceId])
+  @@index([userId, createdAt])
+}
