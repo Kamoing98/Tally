@@ -1,12 +1,12 @@
 # Tally
 
-[![CI](https://github.com/YOUR_USERNAME/tally/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/tally/actions/workflows/ci.yml)
+[![CI](https://github.com/Kamoing98/Tally/actions/workflows/ci.yml/badge.svg)](https://github.com/Kamoing98/Tally/actions/workflows/ci.yml)
 
 A web app for logging everyday climate actions and seeing their combined effect. Log what you did (transport, food, energy, waste, shopping) with an estimated CO₂e saving, save articles, videos, books and podcasts to a reading list, and explore a community dashboard of aggregated impact.
 
-**Live demo (sample data, no backend):** https://claude.ai/artifact/MeEpoPQ2fHRR6ifs1vbd5G
+**Live app:** https://tallycapstone.vercel.app
 
-The demo runs the real client against an in-browser mock of the API, so changes aren't saved. A full deployment with the real server and database: _add URL here once deployed_.
+Frontend on Vercel, API and PostgreSQL on Render. The API runs on a free plan and sleeps when idle, so the first request after a quiet period can take up to a minute.
 
 ## Screenshots
 
@@ -37,7 +37,7 @@ _Add images to `docs/screenshots/` and link them here._
 Requires Node 20+ and Docker (or your own PostgreSQL).
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/tally.git
+git clone https://github.com/Kamoing98/Tally.git
 cd tally
 
 # 1. Server
@@ -129,7 +129,7 @@ Planned: service tests against a real test database, and Playwright tests for (1
 
 ## Deployment
 
-Frontend on Vercel, backend and PostgreSQL on Render or Railway. Config is included (`client/vercel.json`, `render.yaml`, `server/railway.json`). Step-by-step instructions, environment variables, a post-deploy check (`server/scripts/smoke.sh`) and troubleshooting are in [docs/DEPLOY.md](docs/DEPLOY.md).
+Frontend on Vercel, backend and PostgreSQL on Render or Railway. Config is included (`client/vercel.json`, `render.yaml`, `server/railway.json`). This project was deployed with the manual steps (Render web service with root directory `server`, Vercel project with root directory `client`). The Render start command used there is `npx prisma db push --skip-generate && npm start`, which creates the tables directly; for ongoing schema changes switch to committed migrations and `npm run db:deploy`. Step-by-step instructions, environment variables, a post-deploy check (`server/scripts/smoke.sh`) and troubleshooting are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 | Where | Variable | Value |
 |---|---|---|
@@ -154,7 +154,7 @@ Frontend on Vercel, backend and PostgreSQL on Render or Railway. Config is inclu
 
 ## Status
 
-Both apps build and the tests pass. The database code has not yet been run against PostgreSQL in CI, and end-to-end tests and deployment are still to do. See `docs/PLAN.md`.
+Deployed and running: the frontend is on Vercel and the API and database are on Render, and account registration works end to end on the live site. Still to do: end-to-end tests, service tests against a real database, and screenshots. See `docs/PLAN.md`.
 
 ## License
 
